@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Course Recommendation System</title>
+</head>
+<body>
+
+    <h2 style="text-align:center; color:blue;">
+        Coursera Course Recommendation System
+    </h2>
+
+    <h4 style="text-align:center;">
+        Search and get recommended courses
+    </h4>
+
+    <form method="POST" style="text-align:center;">
+
+        <input list="courses" name="course" placeholder="Search course..." required>
+
+        <datalist id="courses">
+            {% for course in course_list %}
+                <option value="{{ course }}">
+            {% endfor %}
+        </datalist>
+
+        <button type="submit">Search</button>
+
+    </form>
+
+    {% if error %}
+        <p style="color:red; text-align:center;">{{ error }}</p>
+    {% endif %}
+
+    {% if recommended_courses %}
+        <h3 style="text-align:center;">Recommended Courses:</h3>
+
+        <ul style="text-align:center; list-style:none;">
+            {% for course in recommended_courses %}
+                <li>{{ course }}</li>
+            {% endfor %}
+        </ul>
+    {% endif %}
+
+</body>
+</html>
